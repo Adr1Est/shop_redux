@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux"
-import { fetchMockData } from "../features/allProducts/allProductsSlice"
+import { fetchMockData } from "@/features/allProducts/allProductsSlice"
 import { useEffect, useState } from "react"
-import ProductCard from "./ProductCard"
+import ProductCard from "@/ProductCard"
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
 

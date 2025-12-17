@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit"
-import { getShopMockData } from "../../services/shopMockDataService"
+import { getShopMockData } from "@/services/shopMockDataService"
 
 const initialState = {
   allProducts: [],

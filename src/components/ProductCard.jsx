@@ -2,7 +2,7 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import StarIcon from '@mui/icons-material/Star';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import ThumbsUpDownIcon from '@mui/icons-material/ThumbsUpDown';
-import { addCart } from '../features/cartProducts/cartSlice';
+import { addCart } from '@/features/cartProducts/cartSlice';
 import { useDispatch } from 'react-redux';
 
 function ProductCard({productName, productImg, productPrice, productCategory, productDesc, productRating}){

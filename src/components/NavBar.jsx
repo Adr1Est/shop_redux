@@ -1,15 +1,15 @@
+import { useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { clearCartProducts } from '@/features/cartProducts/cartSlice';
+import { clearAllProducts, fetchMockData } from '@/features/allProducts/allProductsSlice';
+import CartProductCard from '@/components/CartProductCard';
 import { styled } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import Badge, { badgeClasses } from '@mui/material/Badge';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { grey, red } from '@mui/material/colors';
-import { useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import CartProductCard from './CartProductCard';
 import Button from '@mui/material/Button';
 import ButtonGroup from '@mui/material/ButtonGroup';
-import { clearCartProducts } from '../features/cartProducts/cartSlice';
-import { clearAllProducts, fetchMockData } from '../features/allProducts/allProductsSlice';
 
 function NavBar(){
   const [cartListState, setCartListState] = useState(false)

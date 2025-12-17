@@ -1,6 +1,6 @@
-import './App.css'
-import RenderProducts from './components/RenderProducts.jsx'
-import NavBar from './components/NavBar.jsx'
+import '@/App.css'
+import RenderProducts from '@/components/RenderProducts.jsx'
+import NavBar from '@/components/NavBar.jsx'
 
 function App() {
 

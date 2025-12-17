@@ -1,6 +1,6 @@
 import RemoveShoppingCartIcon from '@mui/icons-material/RemoveShoppingCart'
 import { useDispatch } from 'react-redux'
-import { deleteCartProduct } from '../features/cartProducts/cartSlice'
+import { deleteCartProduct } from '@/features/cartProducts/cartSlice'
 
 function CartProductCard({name, image, price}){
   const dispatch = useDispatch()
