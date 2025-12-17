@@ -38,7 +38,7 @@ function NavBar(){
         </IconButton>
         {cartListState
           ? (
-            <Flex direction="column" position="absolute" bgColor="gray.700" minWidth={80} minHeight={100} right={0} zIndex={10} p={2} rounded={10} gap={2}>
+            <Flex direction="column" position="absolute" bgColor="gray.700" minWidth={80} maxWidth={350} minHeight={100} right={0} zIndex={10} p={2} rounded={10} gap={2}>
               <Flex direction="column" gap={1} overflowY="auto" maxHeight={400} bgColor="gray.300" color="gray.900" p={2} rounded={10}>
                 {cartList.length > 0
                   ? 
