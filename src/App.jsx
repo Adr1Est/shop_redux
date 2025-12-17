@@ -7,7 +7,7 @@ function App() {
 
   return (
     <>
-      <Flex direction="column" bgColor="gray.700" minHeight="100dvh" gap={5}>
+      <Flex direction="column" bgColor="gray.700" minHeight="100dvh">
         <NavBar/>
         <RenderProducts/>
       </Flex>
