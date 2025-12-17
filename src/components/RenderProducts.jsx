@@ -4,6 +4,7 @@ import { useEffect } from "react"
 import ProductCard from "@/components/ProductCard"
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
+import { Flex } from "@chakra-ui/react";
 
 function RenderProducts(){
   const dispatch = useDispatch()
@@ -17,7 +18,7 @@ function RenderProducts(){
   }, [status, dispatch])
 
   return(
-    <div className="flex flex-row flex-wrap gap-3 justify-center items-center h-200 w-full text-gray-50 p-3 overflow-y-auto">
+    <Flex direction="row" wrap="wrap" gap={3} justify="center" align="center" minHeight="100dvh" w="100%" color="gray.500" overflowY="auto">
       {mockData.length !== 0
         ?(mockData.map((product) => {
             return (
@@ -36,7 +37,7 @@ function RenderProducts(){
             <LinearProgress />
           </Box>)
       }
-    </div>
+    </Flex>
   )
 }
 
