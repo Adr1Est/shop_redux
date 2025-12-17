@@ -1,9 +1,7 @@
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import StarIcon from '@mui/icons-material/Star';
-import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
-import ThumbsUpDownIcon from '@mui/icons-material/ThumbsUpDown';
-import { addCart } from '@/features/cartProducts/cartSlice';
 import { useDispatch } from 'react-redux';
+import { addCart } from '@/features/cartProducts/cartSlice';
+import { Button, Card, Image, Text, Box, Flex } from '@chakra-ui/react';
+import { Star } from 'lucide-react';
 
 function ProductCard({productName, productImg, productPrice, productCategory, productDesc, productRating}){
   const dispatch = useDispatch()
@@ -22,34 +20,35 @@ function ProductCard({productName, productImg, productPrice, productCategory, pr
   }
 
   return(
-    <div className="flex flex-col gap-3 bg-stone-400 rounded-xl w-80 h-90  relative" title={productDesc}>
-      <div className="bg-orange-200 w-full h-50 rounded-t-xl">
-        <img src={productImg} alt={productName} className="object-contain rounded-2xl w-full h-full hover:scale-110 transition-transform duration-500"/>
-      </div>
-      <div className="flex flex-col gap-1">
-        <p>{productName}</p>
-        <p className="text-xs">{productCategory}</p>
-        <div className="flex flex-row justify-between absolute bottom-3 right-3">
-          <div className="flex flex-row gap-3">
-            <div className='flex flex-row items-center'>
-              <AttachMoneyIcon fontSize='small'/>
-              <p>{productPrice}</p>
-            </div>
-            <div className='flex flex-row items-center'>
-              <StarIcon fontSize='small'/>
-              <p>{productRating.rate}</p>
-            </div>
-            <div className='flex flex-row items-center gap-1'>
-              <ThumbsUpDownIcon fontSize='small'/>
-              <p>{productRating.count}</p>
-            </div>
-          </div>
-          <button className="flex items-center text-xl cursor-pointer hover:scale-130 transition-transform duration-100 ms-4" onClick={handleAddCartItem}>
-            <ShoppingCartIcon/>
-          </button>
-        </div>
-      </div>
-    </div>
+    <Card.Root maxW="sm" h={400} overflow="hidden">
+      <Box width="100%" height={100} mt={5}>
+        <Image
+          src={productImg}
+          alt={productName}
+          w="100%"
+          h="100%"
+          fit="contain"
+        />
+      </Box>
+      <Card.Body gap="2">
+        <Card.Title truncate>{productName}</Card.Title>
+        <Box h={100} overflowY="auto">
+          <Card.Description>
+            {productDesc}
+          </Card.Description>
+        </Box>
+        <Text textStyle="2xl" fontWeight="medium" letterSpacing="tight" mt="2">
+          $ {productPrice}
+        </Text>
+      </Card.Body>
+      <Card.Footer gap="2">
+        <Button variant="solid" onClick={handleAddCartItem}>Add to cart</Button>
+        <Flex direction="row" align="center" justify="center" gap={3} float="right">
+          <Flex direction="row" align="center" gap={1}>{productRating.rate} <Star size={16}/></Flex>
+          <Flex direction="row" align="center" gap={1}>{productRating.count} reviews</Flex>
+        </Flex>
+      </Card.Footer>
+    </Card.Root>
   )
 }
 
