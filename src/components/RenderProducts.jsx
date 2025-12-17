@@ -1,10 +1,8 @@
+import { useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { fetchMockData } from "@/features/allProducts/allProductsSlice"
-import { useEffect } from "react"
 import ProductCard from "@/components/ProductCard"
-import Box from '@mui/material/Box';
-import LinearProgress from '@mui/material/LinearProgress';
-import { Flex } from "@chakra-ui/react";
+import { Flex, Spinner, Text, VStack } from "@chakra-ui/react";
 
 function RenderProducts(){
   const dispatch = useDispatch()
@@ -33,9 +31,10 @@ function RenderProducts(){
               />
             )
           }))
-        : (<Box sx={{ width: '50%' }}>
-            <LinearProgress />
-          </Box>)
+        : (<VStack colorPalette="gray">
+            <Spinner color="colorPalette.300" size="xl"/>
+            <Text color="colorPalette.300">Loading...</Text>
+          </VStack>)
       }
     </Flex>
   )
