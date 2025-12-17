@@ -1,24 +1,13 @@
 import { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { ShoppingCart } from 'lucide-react';
 import { clearCartProducts } from '@/features/cartProducts/cartSlice';
 import { clearAllProducts, fetchMockData } from '@/features/allProducts/allProductsSlice';
 import CartProductCard from '@/components/CartProductCard';
-import { styled } from '@mui/material/styles';
-import IconButton from '@mui/material/IconButton';
-import Badge, { badgeClasses } from '@mui/material/Badge';
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
-import { grey, red } from '@mui/material/colors';
-import Button from '@mui/material/Button';
-import ButtonGroup from '@mui/material/ButtonGroup';
+import { Flex, Box, ButtonGroup, Button, Text, IconButton } from '@chakra-ui/react';
 
 function NavBar(){
   const [cartListState, setCartListState] = useState(false)
-  const CartBadge = styled(Badge)`
-    & .${badgeClasses.badge} {
-      top: -12px;
-      right: -6px;
-    }
-  `;
   const dispatch = useDispatch()
   const cartList = useSelector(state => state.cartProducts)
   const cartPrice = cartList.reduce((acc, product) => acc + product.price, 0)
@@ -28,26 +17,29 @@ function NavBar(){
     return setCartListState(true)
   }
 
-  const buttons = [
-    <Button key="one" onClick={() => dispatch(clearAllProducts())}>Clear product list</Button>,
-    <Button key="two" onClick={() => dispatch(clearCartProducts())}>Clear Cart</Button>,
-    <Button key="three" onClick={() => dispatch(fetchMockData())}>Fetch data</Button>,
-  ];
-
   return(
-    <div className="flex w-full justify-between items-center bg-stone-600 p-2">
-      <ButtonGroup size="large" aria-label="Large button group">
-        {buttons}
+    <Flex direction="row" align="center" justify="space-between" p={3} bgColor="gray.800">
+      <ButtonGroup>
+        <Button onClick={() => dispatch(clearAllProducts())}>Clear products list</Button> 
+        <Button onClick={() => dispatch(clearCartProducts())}>Clear Cart</Button> 
+        <Button onClick={() => dispatch(fetchMockData())}>Fetch data</Button> 
       </ButtonGroup>
-      <div className="me-2 relative">
-        <IconButton sx={{color: grey[300]}} onClick={toggleListState}>
-          <ShoppingCartIcon fontSize="small" />
-          <CartBadge badgeContent={cartList.length} sx={{color: red[300]}} overlap="circular" />
+      <Box me={2} position="relative">
+        <IconButton  onClick={toggleListState}>
+          <ShoppingCart/>
+          {
+          cartList.length > 0 
+            && (
+                <Flex justify="center" align="center" position="absolute" color="red.300" bgColor="red.900" p={1} rounded={100} width={5} height={5} top={-2} right={-2}>
+                  {cartList.length}
+                </Flex>
+              )
+          }
         </IconButton>
         {cartListState
           ? (
-            <div className='flex flex-col bg-gray-700 absolute min-w-80 max-h-100 right-0 z-10 p-2'>
-              <div className='flex flex-col gap-1 overflow-y-auto'>
+            <Flex direction="column" position="absolute" bgColor="gray.700" minWidth={80} minHeight={100} right={0} zIndex={10} p={2} rounded={10} gap={2}>
+              <Flex direction="column" gap={1} overflowY="auto" maxHeight={400} bgColor="gray.300" color="gray.900" p={2} rounded={10}>
                 {cartList.length > 0
                   ? 
                     cartList.map((product, index) => (
@@ -61,23 +53,23 @@ function NavBar(){
                         rating={product.rating}
                       />
                     ))
-                  : <p>Vacío</p>}
-              </div>
-              <div className='flex flex-row w-full items-center bg-gray-600 p-2'>
-                <div className='w-1/2'>
-                  <p>Total: {cartPrice.toFixed(2)}$</p>
-                </div>
-                <div className='w-1/2 flex justify-end items-center'>
-                  <button className='cursor-pointer hover:bg-gray-900 p-2 rounded-full'>
+                  : <Text>Vacío</Text>}
+              </Flex>
+              <Flex direction="row" width="full" align="center" p={2} bgColor="gray.900" rounded={10} >
+                <Box width="50%">
+                  <Text>Total: {cartPrice.toFixed(2)}$</Text>
+                </Box>
+                <Flex direction="row" justify="flex-end" align="center">
+                  <Button>
                     Cart
-                  </button>
-                </div>
-              </div>
-            </div>
+                  </Button>
+                </Flex>
+              </Flex>
+            </Flex>
             )
           : ""}
-      </div>
-    </div>
+      </Box>
+    </Flex>
   )
 }
 
