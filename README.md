@@ -1,12 +1,12 @@
 # shop_redux
 
-![My Skills](https://go-skill-icons.vercel.app/api/icons?i=react,redux,js,tailwind,vite)
+![Project Stack](https://go-skill-icons.vercel.app/api/icons?i=vite,react,redux,js,chakraui,pnpm)
 
 - FakeStoreAPI
 
 ## Install
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
