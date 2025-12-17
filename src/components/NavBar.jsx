@@ -18,7 +18,7 @@ function NavBar(){
   }
 
   return(
-    <Flex direction="row" align="center" justify="space-between" p={3} bgColor="gray.800">
+    <Flex direction={{base:"column", md:"row"}} align="center" justify="space-between" p={3} bgColor="gray.800" gap={{base: 1, md: 0}}>
       <ButtonGroup>
         <Button onClick={() => dispatch(clearAllProducts())}>Clear products list</Button> 
         <Button onClick={() => dispatch(clearCartProducts())}>Clear Cart</Button> 
@@ -38,7 +38,7 @@ function NavBar(){
         </IconButton>
         {cartListState
           ? (
-            <Flex direction="column" position="absolute" bgColor="gray.700" minWidth={80} maxWidth={350} minHeight={100} right={0} zIndex={10} p={2} rounded={10} gap={2}>
+            <Flex direction="column" position="absolute" bgColor="gray.700" minWidth={80} maxWidth={350} minHeight={100} right={{base: -150, md: 0}} zIndex={10} p={2} rounded={10} gap={2}>
               <Flex direction="column" gap={1} overflowY="auto" maxHeight={400} bgColor="gray.300" color="gray.900" p={2} rounded={10}>
                 {cartList.length > 0
                   ? 
